@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student ID System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: linear-gradient(135deg, #667eea, #764ba2);
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #e2e8f0;
+            --accent: #3498db;
+            --shadow: rgba(0, 0, 0, 0.2);
+            --header-bg: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="dark"] {
+            --primary-bg: linear-gradient(135deg, #2c3e50, #34495e);
+            --card-bg: rgba(52, 73, 94, 0.3);
+            --text-primary: #ecf0f1;
+            --text-secondary: #bdc3c7;
+            --accent: #3498db;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --header-bg: rgba(52, 73, 94, 0.3);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary-bg);
+            min-height: 100vh;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            background: var(--header-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .main-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #fff, #e2e8f0, #cbd5e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            animation: titleGlow 3s infinite;
+        }
+
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                filter: brightness(1);
+            }
+
+            50% {
+                filter: brightness(1.2);
+            }
+        }
+
+        .president-section {
+            margin: 3rem 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .president-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3), 0 20px 60px var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .president-card::before {
+            content: '👑';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            animation: crownFloat 2s infinite;
+        }
+
+        .president-content {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .president-left {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .president-middle {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .president-right {
+            flex: 1;
+        }
+
+        .president-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes crownFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-5px) rotate(5deg);
+            }
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .student-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px var(--shadow);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .president-card .student-avatar {
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .student-name {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .president-card .student-name {
+            color: #ffd700;
+            font-size: 1.4rem;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-box {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .language-item,
+        .sport-item,
+        .dream-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.4rem 0;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .iq-display {
+            text-align: center;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .iq-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .schedule-section {
+            margin: 3rem 0;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .day-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px var(--shadow);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .day-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .lesson-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .lesson-time {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .lesson-subject {
+            font-weight: 700;
+            margin: 0.2rem 0;
+            color: var(--text-primary);
+        }
+
+        .lesson-teacher {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .stats-section {
+            margin: 3rem 0;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-title {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .chart {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .donut-chart {
+            transform: rotate(-90deg);
+        }
+
+        .donut-segment {
+            fill: none;
+            stroke-width: 20;
+            animation: drawSegment 2s ease-in-out;
+        }
+
+        @keyframes drawSegment {
+            from {
+                stroke-dashoffset: 628;
+            }
+
+            to {
+                stroke-dashoffset: var(--offset);
+            }
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--header-bg);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 8px 32px var(--shadow);
+                border-radius: 0 0 15px 15px;
+                border: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* President card mobile */
+            .president-card {
+                max-width: 100%;
+                padding: 1.5rem;
+            }
+
+            .president-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: center;
+            }
+
+            .president-left {
+                width: 100%;
+            }
+
+            .president-middle {
+                width: 100%;
+            }
+
+            .president-right {
+                width: 100%;
+            }
+
+            .president-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">StudentID</a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Bosh sahifa</a>
+                <a href="#president">Prezident</a>
+                <a href="#students">Talabalar</a>
+                <a href="#schedule">Dars jadvali</a>
+                <a href="#statistics">Statistika</a>
+            </nav>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙/☀️</button>
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="main-title" id="home">Talaba ID Tizimi</h1>
+
+        <section class="president-section" id="president">
+            <div class="president-card" id="presidentCard"></div>
+        </section>
+
+        <section id="students">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem; color: var(--text-primary);">👥
+                Talabalar</h2>
+            <div class="students-grid" id="studentsGrid"></div>
+        </section>
+
+        <section class="schedule-section" id="schedule">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem; color: var(--text-primary);">📅 Dars
+                Jadvali</h2>
+            <div class="schedule-grid">
+                <div class="day-card">
+                    <div class="day-name">Dushanba</div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">08:30–09:50</div>
+                        <div class="lesson-subject">Tarix</div>
+                        <div class="lesson-teacher">S. Uralboyev (305-xona)</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">09:55–11:15</div>
+                        <div class="lesson-subject">Chet tili</div>
+                        <div class="lesson-teacher">O. Mahamajonova, N. Chakkanova</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">11:35–12:55</div>
+                        <div class="lesson-subject">Informatika va AT</div>
+                        <div class="lesson-teacher">D. Karimov, Sh. Nurmamatov</div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-name">Seshanba</div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">08:30–09:50</div>
+                        <div class="lesson-subject">Dasturlash asoslari</div>
+                        <div class="lesson-teacher">A. Matmurodov (308-xona)</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">09:55–11:15</div>
+                        <div class="lesson-subject">Fizika</div>
+                        <div class="lesson-teacher">J. Xasanov (105-xona)</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">11:35–12:55</div>
+                        <div class="lesson-subject">Chet tili</div>
+                        <div class="lesson-teacher">O. Mahamajonova, N. Chakkanova</div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-name">Chorshanba</div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">08:30–09:50</div>
+                        <div class="lesson-subject">Ona tili</div>
+                        <div class="lesson-teacher">N. Yusupova (303-xona)</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">09:55–11:15</div>
+                        <div class="lesson-subject">Chet tili</div>
+                        <div class="lesson-teacher">O. Mahamajonova, N. Chakkanova</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">11:35–12:55</div>
+                        <div class="lesson-subject">Rus tili</div>
+                        <div class="lesson-teacher">A. Xaydarov, Sh. Farxodova</div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-name">Payshanba</div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">08:30–09:50</div>
+                        <div class="lesson-subject">Chet tili</div>
+                        <div class="lesson-teacher">N. Chakkanova, O. Muhammadjonova</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">09:55–11:15</div>
+                        <div class="lesson-subject">Matematik modellashtirish</div>
+                        <div class="lesson-teacher">A. Matmurodov (308-xona)</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">11:35–12:55</div>
+                        <div class="lesson-subject">Algoritmlar nazariyasi</div>
+                        <div class="lesson-teacher">Sh. Nurmamatov (310-xona)</div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-name">Juma</div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">08:30–09:50</div>
+                        <div class="lesson-subject">Matematika</div>
+                        <div class="lesson-teacher">J. Bozorov (304-xona)</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">09:55–11:15</div>
+                        <div class="lesson-subject">Ma'lumotlar bazasi</div>
+                        <div class="lesson-teacher">I. Quramboyev (103-xona)</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">11:35–12:55</div>
+                        <div class="lesson-subject">Mehnat muhofazasi</div>
+                        <div class="lesson-teacher">M. Sunatov (105-xona)</div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-name">Shanba</div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">08:30–09:50</div>
+                        <div class="lesson-subject">Axborot texnologiyalari</div>
+                        <div class="lesson-teacher">I. Quramboyev (302-xona)</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">09:55–11:15</div>
+                        <div class="lesson-subject">Ma'lumotlar bazasi</div>
+                        <div class="lesson-teacher">I. Quramboyev (308-xona)</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-time">11:35–12:55</div>
+                        <div class="lesson-subject">Dasturlash asoslari</div>
+                        <div class="lesson-teacher">I. Quramboyev (305-xona)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section" id="statistics">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem; color: var(--text-primary);">📊
+                Statistika</h2>
+            <div class="stats-grid" id="statsGrid"></div>
+        </section>
+    </div>
+
+    <script>
+        const students = [
+            { n: 'Shahzoda', s: 'Prezident', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'C2' }, { n: 'Ruscha', v: 'C2' }], sp: ['Diplomatiya', 'Raqsga tushish'], dr: 'Dunyo tinchligini saqlash', in: 'Xalqaro munosabatlar', b: '12.03.1985', i: 165, m: 'ENTJ', id: 'PRES001', st: 'president', a: 39 },
+
+            { n: 'Aziz', s: 'Karimov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B2' }, { n: 'Ruscha', v: 'A2' }], sp: ['Futbol', 'Suzish'], dr: 'Professional futbolchi', in: 'Video oyinlar', b: '15.06.2002', i: 125, m: 'ENTJ', id: 'ST2045', st: 1, a: 22 },
+            { n: 'Malika', s: 'Yusupova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Fransuzcha', v: 'C1' }, { n: 'Inglizcha', v: 'B2' }], sp: ['Tennis', 'Gimnastika'], dr: 'Shifokor', in: 'Kitob oqish', b: '23.03.2001', i: 138, m: 'INFJ', id: 'ST1789', st: 2, a: 23 },
+            { n: 'Sardor', s: 'Toshmatov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'C1' }, { n: 'Xitoycha', v: 'B1' }], sp: ['Basketbol', 'Velosiped'], dr: 'IT mutaxassis', in: 'Dasturlash', b: '08.12.2000', i: 142, m: 'INTJ', id: 'ST3456', st: 3, a: 23 },
+            { n: 'Sevara', s: 'Abdullayeva', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B2' }, { n: 'Nemischa', v: 'B1' }], sp: ['Suzish', 'Yoga'], dr: 'Tarjimon', in: 'Til organish', b: '30.09.1999', i: 134, m: 'ENFP', id: 'ST9876', st: 4, a: 24 },
+            { n: 'Jasur', s: 'Nematov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B1' }, { n: 'Turkcha', v: 'A2' }], sp: ['Boks', 'Kurash'], dr: 'Biznes', in: 'Sport', b: '12.01.2003', i: 119, m: 'ESTP', id: 'ST1100', st: 5, a: 21 },
+            { n: 'Dilnoza', s: 'Mirzayeva', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Nemischa', v: 'B2' }, { n: 'Fransuzcha', v: 'A2' }], sp: ['Gimnastika', 'Raqs'], dr: 'Baletmeyn', in: 'Sanat', b: '05.08.2002', i: 151, m: 'ISFP', id: 'ST1203', st: 6, a: 22 },
+            { n: 'Bobur', s: 'Hasanov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'C1' }, { n: 'Ruscha', v: 'B2' }], sp: ['Kurash', 'Ogir atletika'], dr: 'Muhandis', in: 'Texnologiya', b: '18.11.2001', i: 128, m: 'ESTJ', id: 'ST1304', st: 7, a: 22 },
+            { n: 'Nigora', s: 'Qodirova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Koreyscha', v: 'B1' }, { n: 'Inglizcha', v: 'B1' }], sp: ['Voleybol', 'Tennis'], dr: 'Psixolog', in: 'Kitob oqish', b: '27.04.2000', i: 145, m: 'ENFJ', id: 'ST1405', st: 8, a: 24 },
+            { n: 'Otabek', s: 'Olimov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B2' }, { n: 'Arabcha', v: 'B1' }], sp: ['Badminton', 'Shaxmat'], dr: 'Tarjimon', in: 'Tillar', b: '14.07.2003', i: 132, m: 'ISTP', id: 'ST1506', st: 9, a: 21 },
+            { n: 'Gulnoza', s: 'Nazarova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Fransuzcha', v: 'C1' }, { n: 'Inglizcha', v: 'B1' }], sp: ['Atletika', 'Yoga'], dr: 'Mutarjim', in: 'Adabiyot', b: '09.02.2002', i: 149, m: 'INFP', id: 'ST1607', st: 10, a: 22 },
+            { n: 'Jahongir', s: 'Ergashev', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'C2' }, { n: 'Nemischa', v: 'B1' }], sp: ['Shaxmat', 'E-sport'], dr: 'Dasturchi', in: 'Kompyuter', b: '21.12.1999', i: 156, m: 'INTP', id: 'ST1708', st: 11, a: 24 },
+            { n: 'Shahnoza', s: 'Usmanova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Turkcha', v: 'B2' }, { n: 'Inglizcha', v: 'B1' }], sp: ['Suzish', 'Fitnes'], dr: 'Shifokor', in: 'Tibbiyot', b: '03.09.2001', i: 127, m: 'ESFJ', id: 'ST1809', st: 12, a: 23 },
+            { n: 'Bekzod', s: 'Rakhmonov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B2' }, { n: 'Ruscha', v: 'B1' }], sp: ['Futbol', 'Kurash'], dr: 'Biznesmen', in: 'Moliya', b: '16.05.2002', i: 124, m: 'ENTJ', id: 'ST1910', st: 13, a: 22 },
+            { n: 'Kamila', s: 'Sanayeva', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'C1' }, { n: 'Yaponcha', v: 'B1' }], sp: ['Tennis', 'Raqs'], dr: 'Muallim', in: 'Tarbiya', b: '28.10.2000', i: 147, m: 'ISFJ', id: 'ST2011', st: 14, a: 23 },
+            { n: 'Rustam', s: 'Mukhamedov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B1' }, { n: 'Arabcha', v: 'B2' }], sp: ['Basketbol', 'Boks'], dr: 'Huquqshunos', in: 'Huquq', b: '11.03.2003', i: 133, m: 'ESTP', id: 'ST2112', st: 15, a: 21 },
+            { n: 'Zarina', s: 'Ismoilova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Fransuzcha', v: 'B2' }, { n: 'Inglizcha', v: 'B1' }], sp: ['Gimnastika', 'Pilates'], dr: 'Dizayner', in: 'Sanat', b: '07.08.2001', i: 141, m: 'ENFP', id: 'ST2213', st: 16, a: 23 },
+            { n: 'Sherzod', s: 'Sharipov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B2' }, { n: 'Xitoycha', v: 'B1' }], sp: ['Boks', 'Judo'], dr: 'Iqtisodchi', in: 'Biznes', b: '19.06.2002', i: 129, m: 'ISTJ', id: 'ST2314', st: 17, a: 22 },
+            { n: 'Mohira', s: 'Kholmatova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'C1' }, { n: 'Nemischa', v: 'B2' }], sp: ['Suzish', 'Velosiped'], dr: 'Injener', in: 'Texnologiya', b: '04.11.2000', i: 152, m: 'INTJ', id: 'ST2415', st: 18, a: 23 },
+            { n: 'Javohir', s: 'Aminov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B1' }, { n: 'Ruscha', v: 'B2' }], sp: ['Kurash', 'Atletika'], dr: 'Harbiy', in: 'Mudofaa', b: '25.01.2003', i: 126, m: 'ESFP', id: 'ST2516', st: 19, a: 21 },
+            { n: 'Feruza', s: 'Davlatova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Koreyscha', v: 'B2' }, { n: 'Inglizcha', v: 'B1' }], sp: ['Voleybol', 'Badminton'], dr: 'Jurnalist', in: 'Media', b: '13.07.2001', i: 144, m: 'ISFP', id: 'ST2617', st: 20, a: 23 },
+            { n: 'Umid', s: 'Sultanov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B2' }, { n: 'Arabcha', v: 'B1' }], sp: ['Atletika', 'Gimnastika'], dr: 'Olim', in: 'Tadqiqot', b: '08.04.2002', i: 131, m: 'ENTP', id: 'ST2718', st: 21, a: 22 },
+            { n: 'Madina', s: 'Muhammadova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Fransuzcha', v: 'C1' }, { n: 'Inglizcha', v: 'B2' }], sp: ['Badminton', 'Yoga'], dr: 'Psixolog', in: 'Insonlar', b: '22.09.1999', i: 148, m: 'INFJ', id: 'ST2819', st: 22, a: 25 },
+            { n: 'Alisher', s: 'Normatov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'C2' }, { n: 'Nemischa', v: 'B1' }], sp: ['Shaxmat', 'Poker'], dr: 'Matematik', in: 'Raqamlar', b: '17.12.2000', i: 159, m: 'INTP', id: 'ST2920', st: 23, a: 23 },
+            { n: 'Nozima', s: 'Kamalova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Turkcha', v: 'B2' }, { n: 'Inglizcha', v: 'B1' }], sp: ['Tennis', 'Pilates'], dr: 'Bankir', in: 'Moliya', b: '06.05.2001', i: 137, m: 'ESFJ', id: 'ST3021', st: 24, a: 23 },
+            { n: 'Davron', s: 'Boymurodov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B2' }, { n: 'Ruscha', v: 'B1' }], sp: ['Futbol', 'Cricket'], dr: 'Murabbiy', in: 'Sport', b: '29.08.2002', i: 122, m: 'ESTP', id: 'ST3122', st: 25, a: 22 },
+            { n: 'Sitora', s: 'Tursunova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'C1' }, { n: 'Yaponcha', v: 'B1' }], sp: ['Gimnastika', 'Karate'], dr: 'Modelyar', in: 'Fashion', b: '14.10.2000', i: 146, m: 'ISFJ', id: 'ST3223', st: 26, a: 23 },
+            { n: 'Farrux', s: 'Ibragimov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B1' }, { n: 'Arabcha', v: 'B2' }], sp: ['Boks', 'Taekwondo'], dr: 'Imom', in: 'Din', b: '01.06.2003', i: 135, m: 'ISTJ', id: 'ST3324', st: 27, a: 21 },
+            { n: 'Dilfuza', s: 'Roziqova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Fransuzcha', v: 'B2' }, { n: 'Inglizcha', v: 'B1' }], sp: ['Suzish', 'Aerobika'], dr: 'Chef', in: 'Oshpazlik', b: '23.11.2001', i: 143, m: 'ENFJ', id: 'ST3425', st: 28, a: 22 },
+            { n: 'Islom', s: 'Yakubov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B2' }, { n: 'Xitoycha', v: 'B1' }], sp: ['Kurash', 'Kikboks'], dr: 'Diplomat', in: 'Siyosat', b: '18.02.2002', i: 130, m: 'ENTP', id: 'ST3526', st: 29, a: 22 },
+            { n: 'Nafisa', s: 'Xoliqova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'C1' }, { n: 'Nemischa', v: 'B2' }], sp: ['Voleybol', 'Tennis'], dr: 'Architect', in: 'Qurilish', b: '10.07.2000', i: 150, m: 'INTJ', id: 'ST3627', st: 30, a: 24 },
+            { n: 'Shohrux', s: 'Azizov', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B1' }, { n: 'Ruscha', v: 'B2' }], sp: ['Atletika', 'CrossFit'], dr: 'Fotograf', in: 'Suratga olish', b: '26.04.2003', i: 125, m: 'ESFP', id: 'ST3728', st: 31, a: 21 },
+            { n: 'Yulduz', s: 'Karimova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Koreyscha', v: 'B2' }, { n: 'Inglizcha', v: 'B1' }], sp: ['Badminton', 'Qilichbozlik'], dr: 'K-pop yulduz', in: 'Musiqa', b: '15.09.2001', i: 139, m: 'ISFP', id: 'ST3829', st: 32, a: 23 },
+            { n: 'Umida', s: 'Nazarova', l: [{ n: "O'zbekcha", v: 'C2' }, { n: 'Inglizcha', v: 'B2' }, { n: 'Fransuzcha', v: 'A2' }], sp: ['Tennis', 'Golf'], dr: 'Hakim', in: 'Adolat', b: '11.01.2002', i: 140, m: 'ENFJ', id: 'ST3930', st: 33, a: 22 }
+        ];
+
+        function generateStudentCard(student, isPresident = false) {
+            const initials = student.n[0] + student.s[0];
+
+            if (isPresident) {
+                return `
+                    <div class="president-card">
+                        <div class="president-content">
+                            <div class="president-left">
+                                <div class="student-avatar" style="width: 100px; height: 100px; font-size: 1.8rem; margin: 0 auto;">${initials}</div>
+                                <div class="student-name" style="text-align: center; margin: 1rem 0;">${student.n} ${student.s}</div>
+                                <div class="iq-display" style="margin: 1rem 0; padding: 0.8rem;">
+                                    <div class="iq-value" style="font-size: 1.5rem;">IQ: ${student.i}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="president-middle">
+                                <div class="president-info-grid">
+                                    <div class="info-item">
+                                        <div class="info-label">ID</div>
+                                        <div class="info-value">${student.id}</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Tug'ilgan</div>
+                                        <div class="info-value">${student.b}</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">MBTI</div>
+                                        <div class="info-value">${student.m}</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Yosh</div>
+                                        <div class="info-value">${student.a}</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="section-box" style="margin: 1rem 0 0 0;">
+                                    <div class="section-title">Tillar</div>
+                                    ${student.l.map(lang => `
+                                        <div class="language-item">
+                                            <span>${lang.n}</span>
+                                            <span class="level-badge">${lang.v}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="president-right">
+                                <div class="section-box" style="margin: 0 0 1rem 0;">
+                                    <div class="section-title">Sport turlari</div>
+                                    ${student.sp.map(sport => `
+                                        <div class="sport-item">
+                                            <span>${sport}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                
+                                <div class="section-box" style="margin: 0 0 1rem 0;">
+                                    <div class="section-title">Orzu</div>
+                                    <div class="dream-item">
+                                        <span>${student.dr}</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="section-box" style="margin: 0;">
+                                    <div class="section-title">Qiziqish</div>
+                                    <div class="dream-item">
+                                        <span>${student.in}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="student-card">
+                    <div class="student-avatar">${initials}</div>
+                    <div class="student-name">${student.n} ${student.s}</div>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">ID</div>
+                            <div class="info-value">${student.id}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Tug'ilgan</div>
+                            <div class="info-value">${student.b}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">MBTI</div>
+                            <div class="info-value">${student.m}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Yosh</div>
+                            <div class="info-value">${student.a}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-title">Tillar</div>
+                        ${student.l.map(lang => `
+                            <div class="language-item">
+                                <span>${lang.n}</span>
+                                <span class="level-badge">${lang.v}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-title">Sport turlari</div>
+                        ${student.sp.map(sport => `
+                            <div class="sport-item">
+                                <span>${sport}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-title">Orzu</div>
+                        <div class="dream-item">
+                            <span>${student.dr}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-title">Qiziqish</div>
+                        <div class="dream-item">
+                            <span>${student.in}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="iq-display">
+                        <div class="iq-value">${student.i}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateCharts() {
+            const iqData = calculateIQDistribution();
+            const ageData = calculateAgeDistribution();
+            const langData = calculateLanguageDistribution();
+
+            return `
+                <div class="chart-container">
+                    <h3 class="chart-title">IQ Darajasi Bo'yicha Taqsimot</h3>
+                    <div class="chart">
+                        <svg class="donut-chart" width="200" height="200" viewBox="0 0 200 200">
+                            ${generateDonutSegments(iqData, ['#e74c3c', '#f39c12', '#27ae60'])}
+                        </svg>
+                    </div>
+                    <div class="chart-legend">
+                        ${iqData.map((item, i) => `
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: ${['#e74c3c', '#f39c12', '#27ae60'][i]};"></div>
+                                <span>${item.label} (${item.percentage}%)</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Yosh Guruhlari</h3>
+                    <div class="chart">
+                        <svg class="donut-chart" width="200" height="200" viewBox="0 0 200 200">
+                            ${generateDonutSegments(ageData, ['#3498db', '#9b59b6', '#1abc9c'])}
+                        </svg>
+                    </div>
+                    <div class="chart-legend">
+                        ${ageData.map((item, i) => `
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: ${['#3498db', '#9b59b6', '#1abc9c'][i]};"></div>
+                                <span>${item.label} (${item.percentage}%)</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3 class="chart-title">Eng Ko'p O'rganiladigan Tillar</h3>
+                    <div class="chart">
+                        <svg class="donut-chart" width="200" height="200" viewBox="0 0 200 200">
+                            ${generateDonutSegments(langData, ['#e67e22', '#8e44ad', '#16a085', '#c0392b'])}
+                        </svg>
+                    </div>
+                    <div class="chart-legend">
+                        ${langData.map((item, i) => `
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: ${['#e67e22', '#8e44ad', '#16a085', '#c0392b'][i]};"></div>
+                                <span>${item.label} (${item.count} kishi)</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateIQDistribution() {
+            const low = students.filter(s => s.i >= 90 && s.i <= 130).length;
+            const medium = students.filter(s => s.i > 130 && s.i <= 150).length;
+            const high = students.filter(s => s.i > 150).length;
+            const total = students.length;
+
+            return [
+                { label: '90-130', count: low, percentage: Math.round(low / total * 100) },
+                { label: '130-150', count: medium, percentage: Math.round(medium / total * 100) },
+                { label: '150+', count: high, percentage: Math.round(high / total * 100) }
+            ];
+        }
+
+        function calculateAgeDistribution() {
+            const young = students.filter(s => s.a >= 18 && s.a <= 21).length;
+            const middle = students.filter(s => s.a >= 22 && s.a <= 23).length;
+            const old = students.filter(s => s.a >= 24).length;
+            const total = students.length;
+
+            return [
+                { label: '18-21', count: young, percentage: Math.round(young / total * 100) },
+                { label: '22-23', count: middle, percentage: Math.round(middle / total * 100) },
+                { label: '24+', count: old, percentage: Math.round(old / total * 100) }
+            ];
+        }
+
+        function calculateLanguageDistribution() {
+            const langCount = {};
+            students.forEach(student => {
+                student.l.forEach(lang => {
+                    langCount[lang.n] = (langCount[lang.n] || 0) + 1;
+                });
+            });
+
+            return Object.entries(langCount)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 4)
+                .map(([lang, count]) => ({ label: lang, count }));
+        }
+
+        function generateDonutSegments(data, colors) {
+            const total = data.reduce((sum, item) => sum + (item.count || item.percentage), 0);
+            const circumference = 2 * Math.PI * 80;
+            let offset = 0;
+
+            return data.map((item, i) => {
+                const value = item.count || item.percentage;
+                const segmentLength = (value / total) * circumference;
+                const segment = `
+                    <circle cx="100" cy="100" r="80" class="donut-segment" 
+                            stroke="${colors[i]}" stroke-dasharray="${segmentLength} ${circumference}" 
+                            stroke-dashoffset="${-offset}" 
+                            style="--offset: ${-offset}"></circle>
+                `;
+                offset += segmentLength;
+                return segment;
+            }).join('');
+        }
+
+        function renderContent() {
+            const president = students.find(s => s.st === 'president');
+            if (president) {
+                document.getElementById('presidentCard').innerHTML = generateStudentCard(president, true);
+            }
+
+            const regularStudents = students.filter(s => s.st !== 'president');
+            document.getElementById('studentsGrid').innerHTML = regularStudents.map(s => generateStudentCard(s)).join('');
+
+            document.getElementById('statsGrid').innerHTML = generateCharts();
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderContent();
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            setTimeout(() => {
+                document.querySelectorAll('.student-card, .president-card, .day-card, .chart-container').forEach(el => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(30px)';
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(el);
+                });
+            }, 100);
+        });
+    </script>
+   
+</body>
+
+</html>
